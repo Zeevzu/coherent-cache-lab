@@ -1,203 +1,312 @@
-# Cache Subsystem — Architectural Specification
+# Coherent Cache Lab
+# Hardware Architecture Specification
 
-Status: proposed baseline, version 0.1  
-Scope: externally observable behavior, topology, component responsibilities and protocol contracts of the complete coherent cache subsystem. This is not an RTL implementation specification.
+Version 0.2 — Draft for review  
+Date: 2026-10-25
 
-Parent: [Project requirements](project-requirements.md). Companion: [Simulator specification](simulator-spec.md). Implementation decisions belong in [RTL microarchitecture](rtl-microarchitecture.md).
+## Contents
 
-The subsystem accepts ordered load/store requests from multiple CPU ports and maintains a coherent byte-addressable memory view. Its boundary includes private caches, a coherence fabric, configurable shared cache levels and a downstream memory-service port. Traffic generators, the simulation scheduler and benchmark reporting are outside this module.
+1. Introduction and conformance
+2. System architecture
+3. Address and data model
+4. Permissions and coherence
+5. Interface channels and fields
+6. Transport and transaction ordering
+7. Operations
+8. Memory consistency
+9. Maintenance, initialization and errors
+10. Hierarchy composition
+11. Progress requirements
+12. Conformance checklist
+13. References and document boundaries
 
-## Architectural baseline
+## 1. Introduction and conformance
 
-The baseline uses write-back, write-allocate MSI private caches, an ordered snoop fabric, and a composable shared storage chain. One outstanding CPU request per client and one active fabric transaction are baseline capabilities. These are deliberate initial restrictions that later revisions may relax. Architectural parameters remain symbolic; numerical experiment defaults are specified by the project requirements.
+This specification defines the observable behavior of a coherent, multi-client cache subsystem. It specifies the values returned to clients, permissions required to access cached data, messages exchanged between agents, and conditions under which operations complete.
 
-The architectural contract is independent of Python classes, SRAM macros, pipeline registers and RTL FSM encodings. Configuration depth changes must preserve the contracts below.
+**Shall** denotes a mandatory requirement. **May** denotes permitted behavior. **Implementation-defined** denotes a choice that shall be documented for a particular implementation. Examples and explanatory notes are informative.
 
-## 1. Baseline topology
+An implementation conforms to the **CCL-MSI baseline profile** when it satisfies every mandatory rule in this document. Compliance does not imply compatibility with AXI, ACE, CHI or TileLink. The messages below form a project-specific protocol.
+
+The baseline provides physical-address loads and stores, private MSI cache agents, one coherence domain, and a composable downstream storage hierarchy. Atomics, instruction-cache synchronization, virtual addressing, device memory, noncoherent DMA, runtime reset, error recovery and hierarchical coherence domains are not supported.
+
+Cache capacity, associativity, hierarchy depth, replacement policy, pipeline depth, queue depth and cycle latency are implementation choices. They shall not change architectural results. The first experimental implementation uses blocking clients and a serialized snoop fabric; these restrictions belong to its implementation profile, not to the definition of MSI permissions.
+
+## 2. System architecture
+
+### 2.1 Agent roles
+
+| Role | Architectural responsibility |
+| --- | --- |
+| Client | Issues memory operations and consumes completions |
+| Caching agent | Holds private data and permissions; responds to probes |
+| Coherence home | Orders permission changes and resolves authoritative data |
+| Storage node | Retains line data and forwards misses/writebacks downstream |
+| Memory endpoint | Supplies backing data and accepts final writes |
+
+A home is the logical authority for a line's coherence transactions. The baseline has one home implemented by a snoop fabric. It broadcasts to all other caching agents; it does not require a sharer directory.
+
+### 2.2 Connectivity
 
 ```mermaid
 flowchart TD
-    C0["CPU 0 traffic"] --> P0["Private cache 0"]
-    C1["CPU 1 traffic"] --> P1["Private cache 1"]
-    P0 <--> F["MSI snoop fabric"]
-    P1 <--> F
-    F <--> L2["Shared cache"]
-    L2 <--> L3["Optional shared cache"]
-    L3 <--> M["Main memory"]
+  C0["Client 0"] --> A0["Caching agent 0"]
+  C1["Client 1"] --> A1["Caching agent 1"]
+  A0 <--> H["Coherence home"]
+  A1 <--> H
+  H <--> S["Shared storage hierarchy"]
+  S <--> M["Memory endpoint"]
 ```
 
-The diagram shows two clients; client count is configurable. The optional node is removed by connecting its upstream node directly to memory. Any number of shared cache instances can be inserted in the same way.
+Each private caching agent shall belong to exactly one coherence domain. Each address shall resolve to exactly one home and one backing-memory location. No private miss path may bypass the home.
 
-Two independent graphs are represented in configuration:
+A storage hierarchy may contain zero or more shared cache nodes. The baseline storage graph is acyclic, with a single downstream destination per node. Adding a shared node shall not change client-visible operation semantics.
 
-1. The downstream storage graph routes reads, fills, and writebacks toward memory.
-2. The coherence domain identifies the agents that must observe probes and the fabric that serializes ownership changes.
+## 3. Address and data model
 
-Baseline storage is a rooted tree with one downstream parent per cache and a single shared chain below the fabric. Cycles, multiple homes for an address, or an unconnected client are errors. Cache level numbers are display metadata derived from topology, never routing logic.
+### 3.1 Parameters
 
-
-## 2. Components and ownership of responsibilities
-
-| Component | Responsibility | Must not assume |
+| Symbol | Meaning | Architectural constraint |
 | --- | --- | --- |
-| Traffic source | Generate/replay loads, stores, delays and barriers; obey issue limits | Cache depth or hit latency |
-| Private cache controller | MSI state, local data, allocation, eviction and CPU completion | Number or names of shared levels |
-| Coherence fabric | Fair arbitration, broadcast probes, collect acknowledgments, select current data source, complete ownership transfer | Shared cache geometry |
-| Shared cache controller | Generic line read/writeback service, replacement and downstream misses | CPU count or MSI sharer identities |
-| Memory controller | Sparse backing data, bounded queue and modeled service latency | Upstream cache count |
-| Link | Buffering, bandwidth, latency and backpressure | Message meaning beyond channel class |
-| Scheduler | Cycle phases and deterministic ordering | Cache protocol details |
-| Reference checker | Check architectural data and ordering independently | Implementation cache states |
-| Metrics collector | Component counters, latency samples, traffic and run metadata | Fixed L1/L2 field names |
+| N | Number of clients | Positive integer |
+| A | Physical address width | Positive integer |
+| D | Client data width in bits | Byte multiple; supports declared access sizes |
+| B | Cache-line bytes | Power of two; common within the domain |
+| T | Transaction identifier width | Sufficient for all simultaneously live identifiers |
 
-A cache instance combines a storage array, a controller policy, a replacement policy, bounded queues, and port bindings. Shared caches are instantiated from one implementation regardless of hierarchy depth.
+Addresses denote bytes in the range 0 through 2^A−1. Each implementation shall declare its accessible memory range. The baseline range is ordinary cacheable memory; there are no memory-mapped control registers or device regions.
 
+line_base(a) = floor(a/B) × B.  
+line_offset(a) = a mod B.
 
-## 3. Adding layers without redesigning the simulator
+### 3.2 Access size and byte significance
 
-### 3.1 Shared levels: supported in the baseline
+A legal client access has size 1, 2, 4 or 8 bytes, does not exceed D/8 or B, is naturally aligned, and lies entirely in the accessible range and one line.
 
-To change private L1 → fabric → shared L2 → memory into private L1 → fabric → shared L2 → shared L3 → memory:
+Data is little-endian. For a store of size s at a, byte i of the operand updates address a+i for 0 ≤ i < s. All other bytes shall remain unchanged. A load returns those bytes in the low 8s bits of its response; remaining data bits shall be zero. Sign extension is a client responsibility.
 
-1. Instantiate another shared-cache node with its own capacity, associativity, latency and queues.
-2. Set L2's downstream connection to that node.
-3. Connect the new node to memory.
-4. Validate the graph and run the same tests and benchmarks.
+The baseline does not support sparse client write masks. Full-line storage writes replace all B bytes.
 
-No CPU, scheduler, coherence-fabric, or benchmark change is permitted for this operation. Statistics are automatically emitted under the new node's ID.
+## 4. Permissions and coherence
 
-All shared levels use a non-inclusive, non-exclusive allocation policy. Evicting a shared line does not invalidate private copies. A shared copy may be stale while a private cache owns the line in M; shared storage cannot be consulted as the authoritative source until coherence probes have resolved ownership.
+### 4.1 Stable permissions
 
-All levels use the same line size in version 0.1. A line-size conversion adapter is a future feature, not an implicit behavior.
+| State | Valid data | Read permitted | Write permitted | Other private copies |
+| --- | --- | --- | --- | --- |
+| I | No usable copy | No | No | Unconstrained |
+| S | Current shared copy | Yes | No | S copies permitted |
+| M | Current exclusive copy | Yes | Yes | No usable private copy permitted |
 
-### 3.2 Private and clustered levels: planned extension
+An implementation may encode or transiently represent these permissions differently. Internal state bits are not the architectural permission.
 
-Inserting a private L2 between an L1 and the snoop fabric changes coherence responsibility. It is not equivalent to adding a shared storage cache.
+**COH-01:** At most one caching agent shall possess write permission for a line.  
+**COH-02:** Write permission shall exclude read permission at other caching agents.  
+**COH-03:** All simultaneously readable shared copies shall agree on every byte.  
+**COH-04:** Before an owner relinquishes dirty data, another responsible agent or tracked transfer shall retain the latest bytes.  
+**COH-05:** A lower-level copy shall not be treated as authoritative while a private owner may hold newer bytes.
 
-The extension point is a coherence-agent interface implemented either by a single private cache or by a subtree proxy. A future proxy must:
+The baseline has no exclusive-clean E state. A read acquisition grants S.
 
-- Represent its entire subtree as one external MSI participant.
-- Track or probe descendant copies before granting ownership externally.
-- Collect descendant invalidation acknowledgments and the newest dirty data.
-- Serialize descendant accesses against external probes.
-- Preserve the single-writer invariant across the subtree boundary.
-- Define metadata capacity, eviction recalls, transient states and progress guarantees.
+### 4.2 Permission transitions
 
-The baseline validator rejects subtree proxies, multiple snoop domains, private intermediate caches, and arbitrary mesh topologies until their controllers and tests exist. Interfaces reserve this path; this document does not claim that hierarchical coherence is already specified or implemented.
-
-
-## 4. Transaction and port contracts
-
-### 4.1 CPU interface
-
-Request fields: request_id, client_id, per-client sequence, operation, byte address, size_bytes, store_data, byte_enable and earliest_issue_cycle. Baseline byte enables cover exactly the requested bytes.
-
-Response fields: request_id, client_id, status, load_data and completion_cycle. Every accepted request receives exactly one response. IDs remain unique until completion; the implementation may use monotonically increasing IDs.
-
-A store response means its bytes have committed to the coherent private line, not that DRAM has been updated. A load response contains the value observed at its serialization point.
-
-### 4.2 Coherence interface
-
-Messages include GetS, GetM, Upgrade, ProbeRead, ProbeInvalidate, ProbeAck, ProbeData, GrantS, GrantM, GrantAck, PutM and PutAck. Common fields include transaction_id, originating request_id, source, destination, line_address, message type, data-valid flag and optional full-line data.
-
-A grant carrying a fill includes the entire line. ProbeData from an M owner contains the entire newest line. GrantAck confirms that the requester installed permission and completed its pending access. The fabric retains its transaction until this acknowledgment, so a second ownership transfer cannot overtake installation.
-
-S evictions are silent because the baseline broadcasts probes and maintains no sharer directory. Dirty evictions use PutM and are acknowledged. There is no direct untracked access to memory by a private cache.
-
-### 4.3 Storage interface
-
-ReadLine(line_address, transaction_id) returns LineData. WritebackLine(line_address, full_line_data, transaction_id) returns WriteAck. Writebacks allocate in shared caches; on a miss, a full-line writeback does not fetch old data.
-
-Each shared level returns a write acknowledgment only after it has safely retained the line in its array or reserved buffer. It need not flush to memory before acknowledging. ReadLine must observe earlier accepted writebacks to the same line; forwarding or stalling is required.
-
-### 4.4 Flow control
-
-Ports use valid/ready semantics. Acceptance occurs once when both are asserted on a clock boundary. Senders hold payload stable while stalled; receivers cannot accept beyond reserved capacity. Messages are never dropped.
-
-Requests, responses, probes and probe replies use separate bounded channels. A controller must service probes even while a CPU miss is pending. Response and probe completion resources are reserved before launching a transaction. Unbounded software queues must not conceal RTL resource requirements.
-
-
-## 5. MSI behavior and ordering
-
-### 5.1 Stable private-cache actions
-
-| Local event | I | S | M |
+| Event | I | S | M |
 | --- | --- | --- | --- |
-| Load | GetS, install S, return data | Return data | Return data |
-| Store | GetM, install M, apply bytes | Upgrade, wait for invalidations, enter M, apply bytes | Apply bytes locally |
-| Eviction | Nothing | Discard | PutM and await safe handoff |
-| ProbeRead | Ack absent | Ack shared | Supply data and downgrade to S |
-| ProbeInvalidate | Ack absent | Invalidate and ack | Supply data, invalidate and ack |
+| Local load | Acquire S | Read | Read |
+| Local store | Acquire M | Upgrade to M | Write |
+| Read probe | Reply absent | Reply shared | Supply data; downgrade to S |
+| Invalidate probe | Reply absent | Invalidate; acknowledge | Supply data; invalidate |
+| Replacement | No action | Discard | Release dirty data |
 
-MSI always grants S on a read miss, even when there are no other copies. There is no E state.
+Transitions shall obey the completion rules in Section 7. Receiving an ownership request alone does not authorize a store.
 
-### 5.2 Fabric transactions
+## 5. Interface channels and fields
 
-For GetS, probe all other agents. If an M owner supplies data, write that current line into the shared storage hierarchy and await WriteAck before granting S. Otherwise fetch through the shared hierarchy. Downgrading M to S without preserving current data below the private caches is forbidden.
+These are logical interface fields, not RTL signal names or opcode encodings. A physical transport may serialize full-line data into beats provided it preserves these contracts.
 
-For GetM, invalidate all other agents and await every acknowledgment. Use M-owner data if supplied; otherwise read the shared hierarchy. Grant M only after data and all invalidation acknowledgments are available. Shared storage may remain stale while the new owner is M.
+### 5.1 Channels
 
-For Upgrade, retain the requester's S data and invalidate other agents. If the requester loses its S copy before its request wins arbitration, convert the operation to GetM. Never grant M based on an invalidated saved copy.
+| Channel | Direction | Messages |
+| --- | --- | --- |
+| CPU request | Client → caching agent | Load, Store |
+| CPU response | Caching agent → client | LoadResult, StoreComplete |
+| Acquisition | Caching agent → home | GetS, GetM, Upgrade |
+| Probe | Home → caching agent | ProbeRead, ProbeInvalidate |
+| Probe response | Caching agent → home | ProbeAck, ProbeData |
+| Grant | Home → caching agent | GrantS, GrantM |
+| Grant completion | Caching agent → home | GrantAck |
+| Release | Caching agent → home | PutM |
+| Release response | Home → caching agent | PutAck |
+| Storage request | Upstream → downstream storage | ReadLine, WritebackLine |
+| Storage response | Downstream → upstream | LineData, WriteAck |
 
-For PutM, retain the latest data in the private line or eviction buffer until ownership of that data has safely transferred. Write the line through the storage port and return PutAck after WriteAck. A line address in an eviction buffer remains snoop-visible.
+These channels shall remain logically distinguishable even when sharing a physical link.
 
-Queued private requests are revalidated at arbitration. If a probe consumes an eviction buffer and transfers its data, cancel the queued PutM before it can issue a stale writeback. Transaction IDs prevent delayed acknowledgments from completing a reused slot.
+### 5.2 Fields
 
-### 5.3 Transient state requirements
+| Field | Applies to | Meaning |
+| --- | --- | --- |
+| client_id | CPU requests/responses | Originating client |
+| request_id | CPU requests/responses | Unique live client operation |
+| address, size_bytes | CPU request | Byte address and operation size |
+| data | Store / LoadResult | Store operand / returned bytes |
+| transaction_id | Protocol messages | Identifies the live protocol transaction |
+| source, destination | Protocol messages | Routing identities |
+| line_address | Line transactions and probes | B-byte-aligned address |
+| data_valid | Grants and probe responses | Indicates presence of full-line payload |
+| line_data | Data-bearing messages | Exactly B bytes |
+| reported_state | Probe response | Absent, shared, or modified before the probe |
 
-Controller implementation must explicitly represent waiting for shared data, waiting for exclusive permission, upgrade pending, dirty eviction pending and fill installation. Stable MSI states alone are insufficient.
+Responses shall retain the identifiers needed to match their initiating request. Identifiers shall not be reused until all responses and required final acknowledgments have completed. Link-local remapping is permitted only if the adapter maintains the mapping for the entire transaction lifetime.
 
-Probes take priority over CPU operations on the same line at a cycle boundary. A pending, ungranted store has no architectural effect. CPU operations cannot read uninstalled fill data or modify a line whose ownership is being revoked. A pending request that loses permission retries internally without generating a second CPU completion.
+Numeric opcode encoding, identifier widths and beat layout shall be specified in the RTL microarchitecture.
 
-The single-active fabric transaction simplifies races but does not remove races between local hits, queued upgrades, evictions and probes. Directed tests must cover each.
+## 6. Transport and transaction ordering
 
-### 5.4 Architectural ordering
+**TR-01:** A transfer occurs only when the sender's valid and receiver's ready are both asserted at the sampling boundary.  
+**TR-02:** Once presented, a message shall remain valid with stable payload until accepted.  
+**TR-03:** A sender shall not wait for ready before asserting valid.  
+**TR-04:** Acceptance shall reserve sufficient resources to retain the message or complete a safe handoff.  
+**TR-05:** Each accepted client request shall produce exactly one completion.  
+**TR-06:** Acceptance of a response required for progress shall not depend on acceptance of a new demand request.
 
-Baseline clients issue in program order with one outstanding operation and no store buffer. Loads linearize when their data is sampled; stores linearize when bytes are committed with M permission. Probe arbitration precedes local CPU commits in the cycle.
+No cycle latency is architecturally fixed. Client, probe and storage responses may be delayed by backpressure. A receiver shall not interpret acceptance as completion unless explicitly defined below.
 
-The simulator assigns an observation ordinal to same-cycle commits using stable component ID order. The independent reference memory consumes this total order, checks every load, then applies committed stores. This supplies an executable sequential-consistency contract for the baseline; coherence alone is not treated as a memory-ordering proof.
+The home shall establish a consistent order of conflicting permission changes for each line. It shall not grant a conflicting permission while a prior grant remains unacknowledged. Different-line operations may overlap if these rules and Section 8 remain satisfied.
 
-Traffic barriers release only when all named clients arrive and their previous requests complete. Barriers are harness controls, not an implemented ISA instruction.
+A probe response acknowledges both the permission change and retention or transfer of any required data. Sending a stale acknowledgment before applying an invalidation is forbidden.
 
+## 7. Operations
 
-## 6. Inclusion, replacement and data preservation
+### 7.1 Load
 
-Shared arrays are non-inclusive/non-exclusive: a private line can exist without a lower-level copy, and duplicate clean copies are permitted. While M exists, only that private owner or its snoop-visible eviction buffer is authoritative.
+**Initiator:** client. **Precondition:** legal address and size.  
+The caching agent shall obtain readable data, acquiring S if necessary. The returned bytes shall satisfy Section 8. LoadResult completes the client operation. A cache hit shall not bypass a conflicting probe or permission revocation.
 
-A shared dirty eviction writes its retained data downstream before reusing the victim storage. It may contain an older snapshot while a private M owner exists; this is safe only because all private miss traffic passes through the fabric and probes resolve ownership before any lower-level response is used.
+### 7.2 Store
 
-Once no private M owner exists, the newest value must be retained by the shared hierarchy, backing memory or an explicitly tracked in-flight buffer. Read-after-write forwarding/stalling enforces this across each shared interface.
+**Initiator:** client. **Precondition:** legal address and size.  
+The agent shall obtain M before modifying bytes. StoreComplete shall be emitted only after the byte update commits with write permission. Completion does not imply that backing memory has been updated.
 
-Replacement uses invalid ways first, then exact LRU. Completed demand accesses and fills update recency; probes do not. Writeback allocation/update makes the written shared line MRU. A reserved victim is not available to a second request.
+### 7.3 GetS
 
-A flush operation used at experiment termination recalls private M lines, drains dirty shared levels from top to bottom, and waits for memory acknowledgments. After flush, physical memory must equal the reference memory. Ordinary store completion does not imply this equality.
+**Initiator:** caching agent lacking read permission.  
+The home probes other agents with ProbeRead. If a modified owner exists, its data shall be used. The home shall retain this data in downstream storage and receive WriteAck before completing the shared grant. Otherwise it obtains authoritative data through ReadLine.
 
+GrantS carries the full line. The requester installs S, services the pending load, and returns GrantAck. The home may then retire the transaction.
 
-## Parameter and access contract
+### 7.4 GetM
 
-CPU count, address width, data width, common line size, cache capacity and associativity are configuration parameters. Capacity must be divisible by line_bytes × ways, with a power-of-two set count. All agents in a coherence domain use the same line size.
+**Initiator:** caching agent lacking a usable shared copy.  
+The home sends ProbeInvalidate to all other agents. It shall collect every required acknowledgment and any modified data before granting M. If no modified data is supplied, it obtains the line from storage.
 
-Addresses are physical and byte-addressed. Supported accesses are naturally aligned 1-, 2-, 4- or 8-byte loads/stores, bounded by the CPU data width and contained within one line. Data is little-endian. Unsupported accesses must be rejected before execution; RTL error signaling will be specified in the implementation document.
+GrantM carries full-line data. The requester installs exclusive permission, commits the pending store and sends GrantAck. A lower-level snapshot may remain stale while the requester holds M.
 
-The memory port supplies full-line reads and acknowledged full-line writes. A backing-memory implementation may change latency without changing the architectural contract.
+### 7.5 Upgrade
 
-## Reset, completion and correctness contract
+**Initiator:** an agent with a usable S copy.  
+The home invalidates all other private copies and waits for acknowledgments. GrantM may omit data only if the requester still retains its valid S copy. The requester then commits the store and acknowledges the grant.
 
-Initial reset invalidates all cache tags and clears outstanding transaction state. The test environment initializes backing data before releasing clients. Runtime reset with in-flight traffic is not supported in this revision.
+If a conflicting probe invalidates the requester's copy before its acquisition is accepted, it shall request GetM instead. A queued request may be revalidated internally before presentation; an already presented valid message shall obey TR-02. Implementations shall prevent presenting an Upgrade that can become invalid without a defined recovery path.
 
-A store completion establishes coherent visibility, not persistence in memory. A load observes the latest preceding committed bytes in an ordering consistent with the per-client order and coherence ownership. With the baseline single-outstanding clients and no store buffer, the target is sequential consistency.
+### 7.6 ProbeRead and ProbeInvalidate
 
-Each accepted CPU request completes once. Every ownership grant waits for the required probe responses. The most recent committed line is always held by an owner, storage node, memory or tracked transfer buffer. An M owner excludes other usable private copies; valid S copies agree. All queues are bounded, and probe servicing remains possible during pending misses.
+An absent agent returns ProbeAck reporting I. An S agent returns ProbeAck and either retains S for ProbeRead or becomes I for ProbeInvalidate. An M agent returns ProbeData containing the latest entire line and downgrades to S or I respectively.
 
-Flush is a maintenance operation initiated only after new CPU issue stops and outstanding CPU operations drain. It recalls dirty private data, drains shared levels top-to-bottom and completes after downstream acknowledgments. No CPU request may race this baseline flush.
+The agent shall serialize a local access against the probe: either the local operation commits before the probe observes its data, or the probe takes effect first and the local operation rechecks permission. No store may commit in the revoked interval.
 
-## Architecture acceptance criteria
+### 7.7 PutM
 
-- The same shared-cache controller composes into zero, one, two and three shared levels.
-- Directed tests exercise all stable MSI transitions and transient races described above.
-- Randomized sharing and backpressure preserve data and exactly-once completion.
-- A smaller intermediate cache works without assuming inclusion.
-- After quiescent flush, memory matches all committed stores.
-- Safety and progress are evaluated separately; progress requires fair arbitration and eventual memory responses.
+**Initiator:** modified owner releasing a line.  
+The line shall remain probe-visible until responsibility for its latest data transfers. The home writes the full line downstream and returns PutAck after WriteAck. PutAck permits the releasing agent to discard retained data.
 
-Extensions that change coherence domains, ordering or supported topology require an architectural revision, not just a new performance configuration.
+If a probe consumes dirty data before a queued release is presented, the release shall be canceled or revalidated so stale bytes cannot later overwrite newer data. An already presented PutM shall not be withdrawn. The home shall order its acceptance and competing probes so that ownership and data responsibility remain unambiguous; the first serialized implementation shall arbitrate these before presentation.
+
+### 7.8 Storage operations
+
+ReadLine returns an entire authoritative storage snapshot. WritebackLine accepts an entire line without fetching old bytes. WriteAck means the receiver has safely retained the bytes; it does not require all downstream levels to be updated.
+
+For each line, a read ordered after an acknowledged writeback shall observe that writeback or a later writeback. A node may forward from retained data or wait; it shall not return an older array copy.
+
+### 7.9 Illustrative ownership transfer
+
+```mermaid
+sequenceDiagram
+    participant R as Requester
+    participant H as Home
+    participant O as Modified owner
+    R->>H: GetM
+    H->>O: ProbeInvalidate
+    O->>H: ProbeData and invalidation acknowledgment
+    Note over H: Await all other probe acknowledgments
+    H->>R: GrantM with latest line
+    R->>R: Commit pending store
+    R->>H: GrantAck
+```
+
+The diagram is informative. It omits other agents and transport delays.
+
+## 8. Memory consistency
+
+The baseline client contract is sequentially consistent: there shall exist a total order of completed memory operations that preserves each client's program order and in which each load returns the most recent preceding store to each addressed byte, or its initialized value.
+
+One outstanding operation per client and no store buffer are the initial implementation restrictions used to realize this contract. Coherence alone is not a proof of sequential consistency.
+
+A legal aligned load/store shall be indivisible relative to overlapping accesses by other clients. Different bytes of a store shall not become visible separately.
+
+Concurrent operations without an ordering dependency may have multiple legal outcomes. Component iteration order or simulator event ordinals are not architectural tie-breaking rules. A verification environment shall distinguish deterministic replay conventions from externally required ordering.
+
+## 9. Maintenance, initialization and errors
+
+### 9.1 Initialization
+
+At initial reset, no cache shall expose valid data or live transaction state. Backing-memory initialization is an environment responsibility; the simulator's zero-filled memory is one environment choice, not a hardware reset guarantee. Traffic begins only after initialization and reset release.
+
+### 9.2 Quiescent flush
+
+The environment shall stop new client issue and drain accepted operations before requesting flush. Flush shall transfer all private dirty data to storage, then drain dirty shared data to memory. Completion requires all final memory write acknowledgments. On completion, backing memory shall equal the latest committed byte values. Clean copies may remain valid.
+
+Flush does not provide an atomic operation concurrent with client traffic. Such use is outside the baseline.
+
+### 9.3 Illegal traffic and failures
+
+Malformed addresses, unsupported sizes, reused live identifiers and unexpected response types are protocol violations. The baseline defines no architectural recovery result for them. Verification shall detect them; a hardware integration shall prevent them. Error response encodings require a future profile revision.
+
+Memory responses are assumed reliable. ECC, bus faults, cancellation, timeout recovery and runtime reset are outside this profile. A verification watchdog reports failure; it shall not fabricate a successful completion.
+
+## 10. Hierarchy composition
+
+A shared storage node shall implement the ReadLine/WritebackLine contract on its upstream side and use the same contract downstream. It shall preserve acknowledged data across replacement and backpressure. Consequently, inserting another conforming shared node changes capacity and timing but not architectural behavior.
+
+The baseline permits non-inclusive, non-exclusive storage: shared eviction does not require private invalidation. An older storage snapshot is permitted only while a private owner retains responsibility for the newer data. Once private modified ownership ends, the latest bytes shall remain in storage, memory or a tracked transfer.
+
+Common line size is mandatory. Line-size conversion, multiple homes and coherent private subtrees are extensions. A private subtree cannot be added as a passive storage node: a future proxy must aggregate permissions, locate newest descendant data and complete descendant recalls before acknowledging an external probe.
+
+## 11. Progress requirements
+
+Under fair arbitration, eventual memory response and clients that eventually accept responses, every accepted legal request shall eventually complete.
+
+Agents shall service probes while awaiting demand completions. A home shall retain the response capacity needed by accepted transactions. A storage node shall preserve a path for victim writeback completion while waiting for a fill. New demand traffic shall not indefinitely starve completion traffic.
+
+These requirements do not constitute a deadlock proof. Each implementation shall document its resource-dependency graph and show that its buffering, channel sharing and arbitration satisfy them. Queue depths and virtual-channel realization belong in the microarchitecture.
+
+## 12. Conformance checklist
+
+| Area | Required observable property |
+| --- | --- |
+| Data | Correct byte selection, little-endian interpretation and indivisible accesses |
+| Permissions | Single writer, no conflicting readers, shared-copy agreement |
+| Transactions | Matched IDs, stable stalled payloads, exactly-once completion |
+| Ownership | Grants follow required acknowledgments; no lost dirty data |
+| Storage | Acknowledged writebacks cannot be followed by stale reads |
+| Ordering | Results admit the sequentially consistent order of Section 8 |
+| Composition | Additional conforming shared levels preserve results |
+| Maintenance | Quiescent flush leaves backing memory current |
+| Progress | Eventual completion under declared fairness/environment assumptions |
+
+## 13. References and document boundaries
+
+Structural reference: [SpecLLM HAS collection](https://github.com/hkust-zhiyao/SpecLLM/tree/main/HAS), specifically [SiFive TileLink Specification 1.9.3](https://github.com/hkust-zhiyao/SpecLLM/blob/main/HAS/Bus%20%26%20Network/TileLink%20Specification.pdf), inspected at repository revision 6fd8b68cbec5cbd404ad12453252d2e840cf667f. Its organization around architecture, channels, serialization, operations and progress informed this document. This is an original project specification, not an implementation of TileLink; in particular, our stable-under-stall rule is an independent contract.
+
+[Project requirements](project-requirements.md) retains the original project baseline. [Simulator specification](simulator-spec.md) defines software execution, workloads and measurements. [RTL microarchitecture](rtl-microarchitecture.md) remains a placeholder for the selected implementation.
+
+Revision 0.2 separates architectural requirements from experimental restrictions: global single-transaction serialization, exact LRU, numerical geometry, cycle ordering and queue sizing are implementation-profile choices. It also clarifies that reset does not initialize backing data and that pre-presentation request revalidation cannot violate the transport contract. These clarifications supersede conflicting wording in the preserved planning baseline; they do not select a new performance configuration.
