@@ -1,0 +1,5 @@
+# client earliest-cycle operation byte-address value-for-store
+0 0 W 0 42
+1 200 R 0
+1 400 W 8 99
+0 600 R 8
