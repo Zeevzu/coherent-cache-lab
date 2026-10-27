@@ -38,3 +38,9 @@ Use results for initial correctness and service-cost exploration, not a validate
 - [Hardware architecture](docs/architecture.md)
 - [Detailed simulator specification](docs/simulator-spec.md)
 - [RTL placeholder](docs/rtl-microarchitecture.md)
+
+## Performance metrics
+
+The executable now emits JSON with operations/cycle, mean and nearest-rank p50/p95/p99/max latency, per-client data miss rates and permission upgrades, shared read miss rates, writebacks, and blocked client-cycles. Latency starts at acceptance, so excludes waiting for fabric admission; blocked client-cycles report that contention separately. `mean_blocked_clients` is blocked client-cycles divided by elapsed cycles and may exceed one. Elapsed time starts at zero and includes trace idle periods. Measurements are captured before flush and printed only after its correctness check passes.
+
+Run `python3 tests/metrics.py` after `make` to reproduce `results/synthetic-performance.json`. These cold-start synthetic tests use the checked-in two-level configuration: 2 clients, 4 KiB private caches, 64 KiB shared cache, 64-byte lines, and lookup/probe/memory costs of 1/2/100 cycles (shared lookup 8 cycles). Each nonempty test has 2,000 operations. All requests have earliest cycle zero. They validate metrics and expose workload sensitivity; they are not real application traces or an optimal-configuration study.

@@ -12,7 +12,7 @@ namespace cachelab {
 using Word = std::uint64_t;
 inline void require(bool ok, const char* why) { if (!ok) throw std::runtime_error(why); }
 struct Geometry { unsigned sets=16, ways=4, latency=1; };
-struct Stats { Word hits=0, misses=0, writebacks=0; };
+struct Stats { Word hits=0, misses=0, writebacks=0, data_misses=0, upgrades=0; };
 enum class State { I, S, M };
 struct Line { Word tag=0, age=0; State state=State::I; bool dirty=false; std::vector<Word> data; };
 
@@ -88,7 +88,7 @@ class Simulator {
         bool hit=l && (!r.store || l->state==State::M);
         if(hit) ++c.stats.hits;
         else {
-            ++c.stats.misses; cost+=cfg.probe_latency;
+            ++c.stats.misses; if(l) ++c.stats.upgrades; else ++c.stats.data_misses; cost+=cfg.probe_latency;
             if(!l) {
                 l=&c.victim(block);
                 if(l->state==State::M) {++c.stats.writebacks;storage(0,l->tag,&l->data,cost);}

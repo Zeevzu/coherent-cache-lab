@@ -1,4 +1,5 @@
 #include "simulator.hpp"
+#include "metrics.hpp"
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -19,8 +20,7 @@ int main(int argc,char** argv) {
    row=row.substr(0,row.find('#'));std::istringstream in(row);unsigned id; if(!(in>>id)) {require(in.eof(),"invalid trace");continue;}
    Request r;char op;require(bool(in>>r.earliest>>op>>r.address),"trace: client earliest R|W address [value]");require(op=='R'||op=='W',"invalid operation");r.store=op=='W';if(r.store)require(bool(in>>r.value),"missing store value");std::string extra;require(!(in>>extra),"extra trace field");sim.enqueue(id,r);
   }
-  sim.run();Word flush_cycles=sim.flush(),total=0;for(auto x:sim.completions)total+=x.completed-x.accepted;
-  auto elapsed=sim.completions.empty()?0:sim.completions.back().completed;
-  std::cout<<"{\"operations\":"<<sim.completions.size()<<",\"elapsed_cycles\":"<<elapsed<<",\"latency_sum\":"<<total<<",\"blocked_client_cycles\":"<<sim.contention_cycles<<",\"flush_service_cycles\":"<<flush_cycles<<",\"shared_levels\":"<<sim.shared.size()<<"}\n";
+  sim.run(); std::ostringstream result; report(sim,result);
+  sim.flush(); std::cout<<result.str();
  } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}
 }

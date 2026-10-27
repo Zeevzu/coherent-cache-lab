@@ -1,0 +1,182 @@
+{
+  "hot_reads": {
+    "schema_version": 1,
+    "model": "atomic_transaction_timing",
+    "operations": 2000,
+    "loads": 2000,
+    "stores": 0,
+    "elapsed_cycles": 1221,
+    "throughput_ops_per_cycle": 1.638001638,
+    "mean_latency_cycles": 1.11,
+    "p50_latency_cycles": 1,
+    "p95_latency_cycles": 1,
+    "p99_latency_cycles": 1,
+    "p100_latency_cycles": 111,
+    "blocked_client_cycles": 111,
+    "mean_blocked_clients": 0.09090909091,
+    "clients": [
+      {
+        "id": 0,
+        "operations": 1000,
+        "mean_latency_cycles": 1.11,
+        "data_misses": 1,
+        "permission_upgrades": 0,
+        "data_miss_rate": 0.001,
+        "writebacks": 0
+      },
+      {
+        "id": 1,
+        "operations": 1000,
+        "mean_latency_cycles": 1.11,
+        "data_misses": 1,
+        "permission_upgrades": 0,
+        "data_miss_rate": 0.001,
+        "writebacks": 0
+      }
+    ],
+    "shared": [
+      {
+        "level_index": 0,
+        "read_hits": 0,
+        "read_misses": 2,
+        "read_miss_rate": 1,
+        "writebacks": 0
+      }
+    ]
+  },
+  "stream_reads": {
+    "schema_version": 1,
+    "model": "atomic_transaction_timing",
+    "operations": 2000,
+    "loads": 2000,
+    "stores": 0,
+    "elapsed_cycles": 222000,
+    "throughput_ops_per_cycle": 0.009009009009,
+    "mean_latency_cycles": 111,
+    "p50_latency_cycles": 111,
+    "p95_latency_cycles": 111,
+    "p99_latency_cycles": 111,
+    "p100_latency_cycles": 111,
+    "blocked_client_cycles": 221889,
+    "mean_blocked_clients": 0.9995,
+    "clients": [
+      {
+        "id": 0,
+        "operations": 1000,
+        "mean_latency_cycles": 111,
+        "data_misses": 1000,
+        "permission_upgrades": 0,
+        "data_miss_rate": 1,
+        "writebacks": 0
+      },
+      {
+        "id": 1,
+        "operations": 1000,
+        "mean_latency_cycles": 111,
+        "data_misses": 1000,
+        "permission_upgrades": 0,
+        "data_miss_rate": 1,
+        "writebacks": 0
+      }
+    ],
+    "shared": [
+      {
+        "level_index": 0,
+        "read_hits": 0,
+        "read_misses": 2000,
+        "read_miss_rate": 1,
+        "writebacks": 0
+      }
+    ]
+  },
+  "shared_writes": {
+    "schema_version": 1,
+    "model": "atomic_transaction_timing",
+    "operations": 2000,
+    "loads": 0,
+    "stores": 2000,
+    "elapsed_cycles": 6108,
+    "throughput_ops_per_cycle": 0.3274394237,
+    "mean_latency_cycles": 3.054,
+    "p50_latency_cycles": 3,
+    "p95_latency_cycles": 3,
+    "p99_latency_cycles": 3,
+    "p100_latency_cycles": 111,
+    "blocked_client_cycles": 6105,
+    "mean_blocked_clients": 0.9995088409,
+    "clients": [
+      {
+        "id": 0,
+        "operations": 1000,
+        "mean_latency_cycles": 3.108,
+        "data_misses": 1000,
+        "permission_upgrades": 0,
+        "data_miss_rate": 1,
+        "writebacks": 0
+      },
+      {
+        "id": 1,
+        "operations": 1000,
+        "mean_latency_cycles": 3,
+        "data_misses": 1000,
+        "permission_upgrades": 0,
+        "data_miss_rate": 1,
+        "writebacks": 0
+      }
+    ],
+    "shared": [
+      {
+        "level_index": 0,
+        "read_hits": 0,
+        "read_misses": 1,
+        "read_miss_rate": 1,
+        "writebacks": 0
+      }
+    ]
+  },
+  "empty": {
+    "schema_version": 1,
+    "model": "atomic_transaction_timing",
+    "operations": 0,
+    "loads": 0,
+    "stores": 0,
+    "elapsed_cycles": 0,
+    "throughput_ops_per_cycle": null,
+    "mean_latency_cycles": null,
+    "p50_latency_cycles": null,
+    "p95_latency_cycles": null,
+    "p99_latency_cycles": null,
+    "p100_latency_cycles": null,
+    "blocked_client_cycles": 0,
+    "mean_blocked_clients": null,
+    "clients": [
+      {
+        "id": 0,
+        "operations": 0,
+        "mean_latency_cycles": null,
+        "data_misses": 0,
+        "permission_upgrades": 0,
+        "data_miss_rate": null,
+        "writebacks": 0
+      },
+      {
+        "id": 1,
+        "operations": 0,
+        "mean_latency_cycles": null,
+        "data_misses": 0,
+        "permission_upgrades": 0,
+        "data_miss_rate": null,
+        "writebacks": 0
+      }
+    ],
+    "shared": [
+      {
+        "level_index": 0,
+        "read_hits": 0,
+        "read_misses": 0,
+        "read_miss_rate": null,
+        "writebacks": 0
+      }
+    ]
+  }
+}
