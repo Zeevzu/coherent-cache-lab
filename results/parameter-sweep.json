@@ -1,0 +1,1636 @@
+{
+  "baseline": {
+    "line_bytes": 64,
+    "l1_ways": 4,
+    "l2_ways": 8,
+    "replacement": "lru",
+    "write_policy": "wb_wa",
+    "seed": 1,
+    "warmup": 10000,
+    "instructions": 200000
+  },
+  "method": "one factor at a time; fixed 16 KiB L1 and 256 KiB L2; inferred 8-byte partial store traffic",
+  "workloads": {
+    "403.gcc-17B.champsimtrace.xz": {
+      "url": "https://dpc3.compas.cs.stonybrook.edu/champsim-traces/speccpu/403.gcc-17B.champsimtrace.xz",
+      "sha256": "932da7935a695ac5e36b157e73774af134051ae976dfbc3629bbd4af5e71e65e",
+      "cases": {
+        "baseline": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 18.130731380004473,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.1603668083202863,
+            "l1_miss_rate": 0.021625475285171104
+          }
+        },
+        "l1_ways=1": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 1,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 18.130731380004473,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.1603668083202863,
+            "l1_miss_rate": 0.0501845224781928
+          }
+        },
+        "l1_ways=2": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 2,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 18.130731380004473,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.1603668083202863,
+            "l1_miss_rate": 0.02609874748378439
+          }
+        },
+        "l1_ways=8": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 8,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 18.130731380004473,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.1603668083202863,
+            "l1_miss_rate": 0.020660925967345114
+          }
+        },
+        "l2_ways=2": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 2,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 18.158689331245807,
+            "memory_writes_per_1000": 0.027957951241333035,
+            "memory_bytes_per_access": 1.1639454260791768,
+            "l1_miss_rate": 0.021625475285171104
+          }
+        },
+        "l2_ways=4": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 4,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 18.130731380004473,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.1603668083202863,
+            "l1_miss_rate": 0.021625475285171104
+          }
+        },
+        "l2_ways=16": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 16,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 18.130731380004473,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.1603668083202863,
+            "l1_miss_rate": 0.021625475285171104
+          }
+        },
+        "line_bytes=32": {
+          "parameters": {
+            "line_bytes": 32,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 26.476179825542385,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 0.8472377544173563,
+            "l1_miss_rate": 0.02881066875419369
+          }
+        },
+        "line_bytes=128": {
+          "parameters": {
+            "line_bytes": 128,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 13.28002683963319,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.6998434354730485,
+            "l1_miss_rate": 0.02042328338179378
+          }
+        },
+        "replacement=fifo": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "fifo",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 18.130731380004473,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.1603668083202863,
+            "l1_miss_rate": 0.025749273093267726
+          }
+        },
+        "replacement=random:seed=1": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "random",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 18.130731380004473,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.1603668083202863,
+            "l1_miss_rate": 0.027957951241333035
+          }
+        },
+        "replacement=random:seed=2": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "random",
+            "write_policy": "wb_wa",
+            "seed": 2,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 18.130731380004473,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.1603668083202863,
+            "l1_miss_rate": 0.028195593826884364
+          }
+        },
+        "replacement=random:seed=3": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "random",
+            "write_policy": "wb_wa",
+            "seed": 3,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 18.130731380004473,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.1603668083202863,
+            "l1_miss_rate": 0.028153656900022365
+          }
+        },
+        "write_policy=wt_wa": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wt_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 18.130731380004473,
+            "memory_writes_per_1000": 345.70006709908296,
+            "memory_bytes_per_access": 3.92596734511295,
+            "l1_miss_rate": 0.021625475285171104
+          }
+        },
+        "write_policy=wt_nwa": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wt_nwa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 71536,
+            "memory_reads_per_1000": 18.116752404383806,
+            "memory_writes_per_1000": 345.70006709908296,
+            "memory_bytes_per_access": 3.9250726906732276,
+            "l1_miss_rate": 0.024505144263028404
+          }
+        },
+        "warmup=0": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 0,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 81536,
+            "memory_reads_per_1000": 19.439266091051806,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.2441130298273155,
+            "l1_miss_rate": 0.022664835164835164
+          }
+        },
+        "warmup=20000": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 20000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 61536,
+            "memory_reads_per_1000": 17.50195007800312,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.1201248049921997,
+            "l1_miss_rate": 0.020833333333333332
+          }
+        },
+        "instructions=50000": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 50000
+          },
+          "metrics": {
+            "accesses": 9641,
+            "memory_reads_per_1000": 21.989420184628152,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.4073228918162017,
+            "l1_miss_rate": 0.026656985789855824
+          }
+        },
+        "instructions=100000": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 100000
+          },
+          "metrics": {
+            "accesses": 30545,
+            "memory_reads_per_1000": 21.181862825339664,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 1.3556392208217385,
+            "l1_miss_rate": 0.0237354722540514
+          }
+        }
+      }
+    },
+    "429.mcf-184B.champsimtrace.xz": {
+      "url": "https://dpc3.compas.cs.stonybrook.edu/champsim-traces/speccpu/429.mcf-184B.champsimtrace.xz",
+      "sha256": "1b3278fdeb7742cdd097894ecdc0462904c706cd6588d8adde7ccbcde69ae747",
+      "cases": {
+        "baseline": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 290.9965123759862,
+            "memory_writes_per_1000": 13.662682423052178,
+            "memory_bytes_per_access": 19.498188467138455,
+            "l1_miss_rate": 0.4007381573155453
+          }
+        },
+        "l1_ways=1": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 1,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 291.04730301696407,
+            "memory_writes_per_1000": 13.865844986963735,
+            "memory_bytes_per_access": 19.51444147225138,
+            "l1_miss_rate": 0.4019402024853554
+          }
+        },
+        "l1_ways=2": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 2,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 291.06423323062336,
+            "memory_writes_per_1000": 13.730403277689364,
+            "memory_bytes_per_access": 19.506856736532015,
+            "l1_miss_rate": 0.40050113432431517
+          }
+        },
+        "l1_ways=8": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 8,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 291.09809365794194,
+            "memory_writes_per_1000": 13.713473064030069,
+            "memory_bytes_per_access": 19.50794027020621,
+            "l1_miss_rate": 0.4013815054345986
+          }
+        },
+        "l2_ways=2": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 2,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 300.0880371110283,
+            "memory_writes_per_1000": 14.72928588358785,
+            "memory_bytes_per_access": 20.148308671655435,
+            "l1_miss_rate": 0.4007381573155453
+          }
+        },
+        "l2_ways=4": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 4,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 293.7222767751329,
+            "memory_writes_per_1000": 14.0351471235567,
+            "memory_bytes_per_access": 19.696475129516134,
+            "l1_miss_rate": 0.4007381573155453
+          }
+        },
+        "l2_ways=16": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 16,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 290.33623404327363,
+            "memory_writes_per_1000": 13.98435648257881,
+            "memory_bytes_per_access": 19.476517793654555,
+            "l1_miss_rate": 0.4007381573155453
+          }
+        },
+        "line_bytes=32": {
+          "parameters": {
+            "line_bytes": 32,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 387.295567670064,
+            "memory_writes_per_1000": 11.106220160498426,
+            "memory_bytes_per_access": 12.748857210577997,
+            "l1_miss_rate": 0.509311617512613
+          }
+        },
+        "line_bytes=128": {
+          "parameters": {
+            "line_bytes": 128,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 268.0899332949582,
+            "memory_writes_per_1000": 16.74398130904412,
+            "memory_bytes_per_access": 36.458741069312296,
+            "l1_miss_rate": 0.3928825381776318
+          }
+        },
+        "replacement=fifo": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "fifo",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 302.5090576643077,
+            "memory_writes_per_1000": 15.812819557782818,
+            "memory_bytes_per_access": 20.372600142213795,
+            "l1_miss_rate": 0.4013137845799614
+          }
+        },
+        "replacement=random:seed=1": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "random",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 298.2257136085057,
+            "memory_writes_per_1000": 14.204449260149664,
+            "memory_bytes_per_access": 19.995530423593944,
+            "l1_miss_rate": 0.4015846679985101
+          }
+        },
+        "replacement=random:seed=2": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "random",
+            "write_policy": "wb_wa",
+            "seed": 2,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 297.75166762604545,
+            "memory_writes_per_1000": 14.526123319676294,
+            "memory_bytes_per_access": 19.98577862052619,
+            "l1_miss_rate": 0.4018724816307182
+          }
+        },
+        "replacement=random:seed=3": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "random",
+            "write_policy": "wb_wa",
+            "seed": 3,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 297.73473741238615,
+            "memory_writes_per_1000": 14.695425456269259,
+            "memory_bytes_per_access": 19.995530423593944,
+            "l1_miss_rate": 0.4013137845799614
+          }
+        },
+        "write_policy=wt_wa": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wt_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 291.08116344428265,
+            "memory_writes_per_1000": 73.69722005891714,
+            "memory_bytes_per_access": 19.21877222090543,
+            "l1_miss_rate": 0.4007381573155453
+          }
+        },
+        "write_policy=wt_nwa": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wt_nwa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 59066,
+            "memory_reads_per_1000": 290.6240476754817,
+            "memory_writes_per_1000": 73.69722005891714,
+            "memory_bytes_per_access": 19.189516811702163,
+            "l1_miss_rate": 0.40497071073036944
+          }
+        },
+        "warmup=0": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 0,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 69066,
+            "memory_reads_per_1000": 286.05971100107143,
+            "memory_writes_per_1000": 11.901659282425506,
+            "memory_bytes_per_access": 19.069527698143805,
+            "l1_miss_rate": 0.39113311904555065
+          }
+        },
+        "warmup=20000": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 20000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 49066,
+            "memory_reads_per_1000": 305.6699139933967,
+            "memory_writes_per_1000": 15.061345942200301,
+            "memory_bytes_per_access": 20.526800635878203,
+            "l1_miss_rate": 0.4144621530183834
+          }
+        },
+        "instructions=50000": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 50000
+          },
+          "metrics": {
+            "accesses": 8338,
+            "memory_reads_per_1000": 179.539457903574,
+            "memory_writes_per_1000": 4.077716478771888,
+            "memory_bytes_per_access": 11.751499160470138,
+            "l1_miss_rate": 0.301151355241065
+          }
+        },
+        "instructions=100000": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 100000
+          },
+          "metrics": {
+            "accesses": 24929,
+            "memory_reads_per_1000": 286.9750090256328,
+            "memory_writes_per_1000": 13.47827831040154,
+            "memory_bytes_per_access": 19.229010389506197,
+            "l1_miss_rate": 0.39993581772233144
+          }
+        }
+      }
+    },
+    "470.lbm-1274B.champsimtrace.xz": {
+      "url": "https://dpc3.compas.cs.stonybrook.edu/champsim-traces/speccpu/470.lbm-1274B.champsimtrace.xz",
+      "sha256": "afcd5b1d94f583afaa7a2f75ad9819eefe42f6dc01455cf4425633256252f3b9",
+      "cases": {
+        "baseline": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 99.00515152147163,
+            "memory_writes_per_1000": 34.64241766951008,
+            "memory_bytes_per_access": 8.553444428222829,
+            "l1_miss_rate": 0.1593634638246397
+          }
+        },
+        "l1_ways=1": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 1,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 99.00515152147163,
+            "memory_writes_per_1000": 35.08040127640937,
+            "memory_bytes_per_access": 8.581475379064383,
+            "l1_miss_rate": 0.19594552318184663
+          }
+        },
+        "l1_ways=2": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 2,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 99.00515152147163,
+            "memory_writes_per_1000": 34.70498675620998,
+            "memory_bytes_per_access": 8.557448849771623,
+            "l1_miss_rate": 0.16169937639476922
+          }
+        },
+        "l1_ways=8": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 8,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 99.00515152147163,
+            "memory_writes_per_1000": 34.621561307276785,
+            "memory_bytes_per_access": 8.552109621039898,
+            "l1_miss_rate": 0.1593217511001731
+          }
+        },
+        "l2_ways=2": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 2,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 99.00515152147163,
+            "memory_writes_per_1000": 44.278057021294345,
+            "memory_bytes_per_access": 9.170125346737022,
+            "l1_miss_rate": 0.1593634638246397
+          }
+        },
+        "l2_ways=4": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 4,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 99.00515152147163,
+            "memory_writes_per_1000": 36.74891025507331,
+            "memory_bytes_per_access": 8.688259953698877,
+            "l1_miss_rate": 0.1593634638246397
+          }
+        },
+        "l2_ways=16": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 16,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 99.00515152147163,
+            "memory_writes_per_1000": 34.2461467870774,
+            "memory_bytes_per_access": 8.528083091747137,
+            "l1_miss_rate": 0.1593634638246397
+          }
+        },
+        "line_bytes=32": {
+          "parameters": {
+            "line_bytes": 32,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 158.96719294220702,
+            "memory_writes_per_1000": 22.7334348342962,
+            "memory_bytes_per_access": 5.814420088848103,
+            "l1_miss_rate": 0.20274469726990219
+          }
+        },
+        "line_bytes=128": {
+          "parameters": {
+            "line_bytes": 128,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 48.595324003587294,
+            "memory_writes_per_1000": 22.149456691763824,
+            "memory_bytes_per_access": 9.055331929004943,
+            "l1_miss_rate": 0.1110601288923186
+          }
+        },
+        "replacement=fifo": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "fifo",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 99.06772060817153,
+            "memory_writes_per_1000": 39.39766825870232,
+            "memory_bytes_per_access": 8.861784887479926,
+            "l1_miss_rate": 0.16384758170479904
+          }
+        },
+        "replacement=random:seed=1": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "random",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 103.71868938619725,
+            "memory_writes_per_1000": 41.29559722193255,
+            "memory_bytes_per_access": 9.280914342920308,
+            "l1_miss_rate": 0.1679771414269923
+          }
+        },
+        "replacement=random:seed=2": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "random",
+            "write_policy": "wb_wa",
+            "seed": 2,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 104.07324754416335,
+            "memory_writes_per_1000": 42.15070807349782,
+            "memory_bytes_per_access": 9.358333159530314,
+            "l1_miss_rate": 0.16899910317642397
+          }
+        },
+        "replacement=random:seed=3": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "random",
+            "write_policy": "wb_wa",
+            "seed": 3,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 103.92725300853026,
+            "memory_writes_per_1000": 41.98385717563143,
+            "memory_bytes_per_access": 9.338311051786347,
+            "l1_miss_rate": 0.16937451769662334
+          }
+        },
+        "write_policy=wt_wa": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wt_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 99.00515152147163,
+            "memory_writes_per_1000": 344.0256950382714,
+            "memory_bytes_per_access": 9.088535257680356,
+            "l1_miss_rate": 0.1593634638246397
+          }
+        },
+        "write_policy=wt_nwa": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wt_nwa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 47947,
+            "memory_reads_per_1000": 24.151667466160553,
+            "memory_writes_per_1000": 344.0256950382714,
+            "memory_bytes_per_access": 4.297912278140447,
+            "l1_miss_rate": 0.2075625169457943
+          }
+        },
+        "warmup=0": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 0,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 57947,
+            "memory_reads_per_1000": 109.68643760677861,
+            "memory_writes_per_1000": 28.664124113413983,
+            "memory_bytes_per_access": 8.854435950092325,
+            "l1_miss_rate": 0.1596286261583861
+          }
+        },
+        "warmup=20000": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 20000,
+            "instructions": 200000
+          },
+          "metrics": {
+            "accesses": 37947,
+            "memory_reads_per_1000": 96.71383772103196,
+            "memory_writes_per_1000": 43.77157614567687,
+            "memory_bytes_per_access": 8.991066487469364,
+            "l1_miss_rate": 0.1593011305241521
+          }
+        },
+        "instructions=50000": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 50000
+          },
+          "metrics": {
+            "accesses": 4464,
+            "memory_reads_per_1000": 108.1989247311828,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 6.924731182795699,
+            "l1_miss_rate": 0.1574820788530466
+          }
+        },
+        "instructions=100000": {
+          "parameters": {
+            "line_bytes": 64,
+            "l1_ways": 4,
+            "l2_ways": 8,
+            "replacement": "lru",
+            "write_policy": "wb_wa",
+            "seed": 1,
+            "warmup": 10000,
+            "instructions": 100000
+          },
+          "metrics": {
+            "accesses": 18968,
+            "memory_reads_per_1000": 102.85744411640658,
+            "memory_writes_per_1000": 0.0,
+            "memory_bytes_per_access": 6.582876423450021,
+            "l1_miss_rate": 0.15963728384647827
+          }
+        }
+      }
+    }
+  },
+  "multicore": [
+    {
+      "clients": 1,
+      "workload": "private_hot",
+      "metrics": {
+        "schema_version": 1,
+        "model": "atomic_transaction_timing",
+        "operations": 1000,
+        "loads": 1000,
+        "stores": 0,
+        "elapsed_cycles": 1110,
+        "throughput_ops_per_cycle": 0.9009009009,
+        "mean_latency_cycles": 1.11,
+        "p50_latency_cycles": 1,
+        "p95_latency_cycles": 1,
+        "p99_latency_cycles": 1,
+        "p100_latency_cycles": 111,
+        "blocked_client_cycles": 0,
+        "mean_blocked_clients": 0,
+        "clients": [
+          {
+            "id": 0,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          }
+        ],
+        "shared": [
+          {
+            "level_index": 0,
+            "read_hits": 0,
+            "read_misses": 1,
+            "read_miss_rate": 1,
+            "writebacks": 0
+          }
+        ]
+      }
+    },
+    {
+      "clients": 1,
+      "workload": "shared_writes",
+      "metrics": {
+        "schema_version": 1,
+        "model": "atomic_transaction_timing",
+        "operations": 1000,
+        "loads": 0,
+        "stores": 1000,
+        "elapsed_cycles": 1110,
+        "throughput_ops_per_cycle": 0.9009009009,
+        "mean_latency_cycles": 1.11,
+        "p50_latency_cycles": 1,
+        "p95_latency_cycles": 1,
+        "p99_latency_cycles": 1,
+        "p100_latency_cycles": 111,
+        "blocked_client_cycles": 0,
+        "mean_blocked_clients": 0,
+        "clients": [
+          {
+            "id": 0,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          }
+        ],
+        "shared": [
+          {
+            "level_index": 0,
+            "read_hits": 0,
+            "read_misses": 1,
+            "read_miss_rate": 1,
+            "writebacks": 0
+          }
+        ]
+      }
+    },
+    {
+      "clients": 2,
+      "workload": "private_hot",
+      "metrics": {
+        "schema_version": 1,
+        "model": "atomic_transaction_timing",
+        "operations": 2000,
+        "loads": 2000,
+        "stores": 0,
+        "elapsed_cycles": 1221,
+        "throughput_ops_per_cycle": 1.638001638,
+        "mean_latency_cycles": 1.11,
+        "p50_latency_cycles": 1,
+        "p95_latency_cycles": 1,
+        "p99_latency_cycles": 1,
+        "p100_latency_cycles": 111,
+        "blocked_client_cycles": 111,
+        "mean_blocked_clients": 0.09090909091,
+        "clients": [
+          {
+            "id": 0,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          },
+          {
+            "id": 1,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          }
+        ],
+        "shared": [
+          {
+            "level_index": 0,
+            "read_hits": 0,
+            "read_misses": 2,
+            "read_miss_rate": 1,
+            "writebacks": 0
+          }
+        ]
+      }
+    },
+    {
+      "clients": 2,
+      "workload": "shared_writes",
+      "metrics": {
+        "schema_version": 1,
+        "model": "atomic_transaction_timing",
+        "operations": 2000,
+        "loads": 0,
+        "stores": 2000,
+        "elapsed_cycles": 6108,
+        "throughput_ops_per_cycle": 0.3274394237,
+        "mean_latency_cycles": 3.054,
+        "p50_latency_cycles": 3,
+        "p95_latency_cycles": 3,
+        "p99_latency_cycles": 3,
+        "p100_latency_cycles": 111,
+        "blocked_client_cycles": 6105,
+        "mean_blocked_clients": 0.9995088409,
+        "clients": [
+          {
+            "id": 0,
+            "operations": 1000,
+            "mean_latency_cycles": 3.108,
+            "data_misses": 1000,
+            "permission_upgrades": 0,
+            "data_miss_rate": 1,
+            "writebacks": 0
+          },
+          {
+            "id": 1,
+            "operations": 1000,
+            "mean_latency_cycles": 3,
+            "data_misses": 1000,
+            "permission_upgrades": 0,
+            "data_miss_rate": 1,
+            "writebacks": 0
+          }
+        ],
+        "shared": [
+          {
+            "level_index": 0,
+            "read_hits": 0,
+            "read_misses": 1,
+            "read_miss_rate": 1,
+            "writebacks": 0
+          }
+        ]
+      }
+    },
+    {
+      "clients": 4,
+      "workload": "private_hot",
+      "metrics": {
+        "schema_version": 1,
+        "model": "atomic_transaction_timing",
+        "operations": 4000,
+        "loads": 4000,
+        "stores": 0,
+        "elapsed_cycles": 1443,
+        "throughput_ops_per_cycle": 2.772002772,
+        "mean_latency_cycles": 1.11,
+        "p50_latency_cycles": 1,
+        "p95_latency_cycles": 1,
+        "p99_latency_cycles": 1,
+        "p100_latency_cycles": 111,
+        "blocked_client_cycles": 666,
+        "mean_blocked_clients": 0.4615384615,
+        "clients": [
+          {
+            "id": 0,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          },
+          {
+            "id": 1,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          },
+          {
+            "id": 2,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          },
+          {
+            "id": 3,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          }
+        ],
+        "shared": [
+          {
+            "level_index": 0,
+            "read_hits": 0,
+            "read_misses": 4,
+            "read_miss_rate": 1,
+            "writebacks": 0
+          }
+        ]
+      }
+    },
+    {
+      "clients": 4,
+      "workload": "shared_writes",
+      "metrics": {
+        "schema_version": 1,
+        "model": "atomic_transaction_timing",
+        "operations": 4000,
+        "loads": 0,
+        "stores": 4000,
+        "elapsed_cycles": 12108,
+        "throughput_ops_per_cycle": 0.3303600925,
+        "mean_latency_cycles": 3.027,
+        "p50_latency_cycles": 3,
+        "p95_latency_cycles": 3,
+        "p99_latency_cycles": 3,
+        "p100_latency_cycles": 111,
+        "blocked_client_cycles": 36306,
+        "mean_blocked_clients": 2.99851338,
+        "clients": [
+          {
+            "id": 0,
+            "operations": 1000,
+            "mean_latency_cycles": 3.108,
+            "data_misses": 1000,
+            "permission_upgrades": 0,
+            "data_miss_rate": 1,
+            "writebacks": 0
+          },
+          {
+            "id": 1,
+            "operations": 1000,
+            "mean_latency_cycles": 3,
+            "data_misses": 1000,
+            "permission_upgrades": 0,
+            "data_miss_rate": 1,
+            "writebacks": 0
+          },
+          {
+            "id": 2,
+            "operations": 1000,
+            "mean_latency_cycles": 3,
+            "data_misses": 1000,
+            "permission_upgrades": 0,
+            "data_miss_rate": 1,
+            "writebacks": 0
+          },
+          {
+            "id": 3,
+            "operations": 1000,
+            "mean_latency_cycles": 3,
+            "data_misses": 1000,
+            "permission_upgrades": 0,
+            "data_miss_rate": 1,
+            "writebacks": 0
+          }
+        ],
+        "shared": [
+          {
+            "level_index": 0,
+            "read_hits": 0,
+            "read_misses": 1,
+            "read_miss_rate": 1,
+            "writebacks": 0
+          }
+        ]
+      }
+    },
+    {
+      "clients": 8,
+      "workload": "private_hot",
+      "metrics": {
+        "schema_version": 1,
+        "model": "atomic_transaction_timing",
+        "operations": 8000,
+        "loads": 8000,
+        "stores": 0,
+        "elapsed_cycles": 1887,
+        "throughput_ops_per_cycle": 4.239533651,
+        "mean_latency_cycles": 1.11,
+        "p50_latency_cycles": 1,
+        "p95_latency_cycles": 1,
+        "p99_latency_cycles": 1,
+        "p100_latency_cycles": 111,
+        "blocked_client_cycles": 3108,
+        "mean_blocked_clients": 1.647058824,
+        "clients": [
+          {
+            "id": 0,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          },
+          {
+            "id": 1,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          },
+          {
+            "id": 2,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          },
+          {
+            "id": 3,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          },
+          {
+            "id": 4,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          },
+          {
+            "id": 5,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          },
+          {
+            "id": 6,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          },
+          {
+            "id": 7,
+            "operations": 1000,
+            "mean_latency_cycles": 1.11,
+            "data_misses": 1,
+            "permission_upgrades": 0,
+            "data_miss_rate": 0.001,
+            "writebacks": 0
+          }
+        ],
+        "shared": [
+          {
+            "level_index": 0,
+            "read_hits": 0,
+            "read_misses": 8,
+            "read_miss_rate": 1,
+            "writebacks": 0
+          }
+        ]
+      }
+    },
+    {
+      "clients": 8,
+      "workload": "shared_writes",
+      "metrics": {
+        "schema_version": 1,
+        "model": "atomic_transaction_timing",
+        "operations": 8000,
+        "loads": 0,
+        "stores": 8000,
+        "elapsed_cycles": 24108,
+        "throughput_ops_per_cycle": 0.3318400531,
+        "mean_latency_cycles": 3.0135,
+        "p50_latency_cycles": 3,
+        "p95_latency_cycles": 3,
+        "p99_latency_cycles": 3,
+        "p100_latency_cycles": 111,
+        "blocked_client_cycles": 168660,
+        "mean_blocked_clients": 6.996017919,
+        "clients": [
+          {
+            "id": 0,
+            "operations": 1000,
+            "mean_latency_cycles": 3.108,
+            "data_misses": 1000,
+            "permission_upgrades": 0,
+            "data_miss_rate": 1,
+            "writebacks": 0
+          },
+          {
+            "id": 1,
+            "operations": 1000,
+            "mean_latency_cycles": 3,
+            "data_misses": 1000,
+            "permission_upgrades": 0,
+            "data_miss_rate": 1,
+            "writebacks": 0
+          },
+          {
+            "id": 2,
+            "operations": 1000,
+            "mean_latency_cycles": 3,
+            "data_misses": 1000,
+            "permission_upgrades": 0,
+            "data_miss_rate": 1,
+            "writebacks": 0
+          },
+          {
+            "id": 3,
+            "operations": 1000,
+            "mean_latency_cycles": 3,
+            "data_misses": 1000,
+            "permission_upgrades": 0,
+            "data_miss_rate": 1,
+            "writebacks": 0
+          },
+          {
+            "id": 4,
+            "operations": 1000,
+            "mean_latency_cycles": 3,
+            "data_misses": 1000,
+            "permission_upgrades": 0,
+            "data_miss_rate": 1,
+            "writebacks": 0
+          },
+          {
+            "id": 5,
+            "operations": 1000,
+            "mean_latency_cycles": 3,
+            "data_misses": 1000,
+            "permission_upgrades": 0,
+            "data_miss_rate": 1,
+            "writebacks": 0
+          },
+          {
+            "id": 6,
+            "operations": 1000,
+            "mean_latency_cycles": 3,
+            "data_misses": 1000,
+            "permission_upgrades": 0,
+            "data_miss_rate": 1,
+            "writebacks": 0
+          },
+          {
+            "id": 7,
+            "operations": 1000,
+            "mean_latency_cycles": 3,
+            "data_misses": 1000,
+            "permission_upgrades": 0,
+            "data_miss_rate": 1,
+            "writebacks": 0
+          }
+        ],
+        "shared": [
+          {
+            "level_index": 0,
+            "read_hits": 0,
+            "read_misses": 1,
+            "read_miss_rate": 1,
+            "writebacks": 0
+          }
+        ]
+      }
+    }
+  ]
+}
