@@ -1,0 +1,339 @@
+{
+  "format": "ChampSim input_instr, little-endian 64-byte record",
+  "instruction_prefix_limit": 200000,
+  "metric": "memory reads per 1000 measured data references; lower is better",
+  "configurations": {
+    "L1_16_L2_256": [
+      [
+        16,
+        4
+      ],
+      [
+        256,
+        8
+      ]
+    ],
+    "L1_16_L2_128_L3_128": [
+      [
+        16,
+        4
+      ],
+      [
+        128,
+        8
+      ],
+      [
+        128,
+        8
+      ]
+    ],
+    "L1_16_L2_64_L3_128": [
+      [
+        16,
+        4
+      ],
+      [
+        64,
+        8
+      ],
+      [
+        128,
+        8
+      ]
+    ],
+    "L1_16_L2_128": [
+      [
+        16,
+        4
+      ],
+      [
+        128,
+        8
+      ]
+    ]
+  },
+  "workloads": {
+    "403.gcc-17B.champsimtrace.xz": {
+      "url": "https://dpc3.compas.cs.stonybrook.edu/champsim-traces/speccpu/403.gcc-17B.champsimtrace.xz",
+      "prefix_sha256": "932da7935a695ac5e36b157e73774af134051ae976dfbc3629bbd4af5e71e65e",
+      "instructions": 200000,
+      "data_references": 81536,
+      "results": {
+        "L1_16_L2_256": {
+          "measured_accesses": 71536,
+          "warmup_accesses": 10000,
+          "memory_reads": 1297,
+          "memory_writes": 0,
+          "memory_reads_per_1000_accesses": 18.130731380004473,
+          "levels": [
+            {
+              "hits": 69989,
+              "misses": 1547,
+              "dirty_evictions": 136
+            },
+            {
+              "hits": 386,
+              "misses": 1297,
+              "dirty_evictions": 0
+            }
+          ]
+        },
+        "L1_16_L2_128_L3_128": {
+          "measured_accesses": 71536,
+          "warmup_accesses": 10000,
+          "memory_reads": 1298,
+          "memory_writes": 0,
+          "memory_reads_per_1000_accesses": 18.14471035562514,
+          "levels": [
+            {
+              "hits": 69989,
+              "misses": 1547,
+              "dirty_evictions": 136
+            },
+            {
+              "hits": 385,
+              "misses": 1298,
+              "dirty_evictions": 1
+            },
+            {
+              "hits": 0,
+              "misses": 1299,
+              "dirty_evictions": 0
+            }
+          ]
+        },
+        "L1_16_L2_64_L3_128": {
+          "measured_accesses": 71536,
+          "warmup_accesses": 10000,
+          "memory_reads": 1298,
+          "memory_writes": 0,
+          "memory_reads_per_1000_accesses": 18.14471035562514,
+          "levels": [
+            {
+              "hits": 69989,
+              "misses": 1547,
+              "dirty_evictions": 136
+            },
+            {
+              "hits": 369,
+              "misses": 1314,
+              "dirty_evictions": 7
+            },
+            {
+              "hits": 21,
+              "misses": 1298,
+              "dirty_evictions": 0
+            }
+          ]
+        },
+        "L1_16_L2_128": {
+          "measured_accesses": 71536,
+          "warmup_accesses": 10000,
+          "memory_reads": 1298,
+          "memory_writes": 1,
+          "memory_reads_per_1000_accesses": 18.14471035562514,
+          "levels": [
+            {
+              "hits": 69989,
+              "misses": 1547,
+              "dirty_evictions": 136
+            },
+            {
+              "hits": 385,
+              "misses": 1298,
+              "dirty_evictions": 1
+            }
+          ]
+        }
+      }
+    },
+    "429.mcf-184B.champsimtrace.xz": {
+      "url": "https://dpc3.compas.cs.stonybrook.edu/champsim-traces/speccpu/429.mcf-184B.champsimtrace.xz",
+      "prefix_sha256": "1b3278fdeb7742cdd097894ecdc0462904c706cd6588d8adde7ccbcde69ae747",
+      "instructions": 200000,
+      "data_references": 69066,
+      "results": {
+        "L1_16_L2_256": {
+          "measured_accesses": 59066,
+          "warmup_accesses": 10000,
+          "memory_reads": 17188,
+          "memory_writes": 807,
+          "memory_reads_per_1000_accesses": 290.9965123759862,
+          "levels": [
+            {
+              "hits": 35396,
+              "misses": 23670,
+              "dirty_evictions": 1425
+            },
+            {
+              "hits": 7907,
+              "misses": 17188,
+              "dirty_evictions": 807
+            }
+          ]
+        },
+        "L1_16_L2_128_L3_128": {
+          "measured_accesses": 59066,
+          "warmup_accesses": 10000,
+          "memory_reads": 18791,
+          "memory_writes": 968,
+          "memory_reads_per_1000_accesses": 318.1356448718383,
+          "levels": [
+            {
+              "hits": 35396,
+              "misses": 23670,
+              "dirty_evictions": 1425
+            },
+            {
+              "hits": 5998,
+              "misses": 19097,
+              "dirty_evictions": 1066
+            },
+            {
+              "hits": 842,
+              "misses": 19321,
+              "dirty_evictions": 968
+            }
+          ]
+        },
+        "L1_16_L2_64_L3_128": {
+          "measured_accesses": 59066,
+          "warmup_accesses": 10000,
+          "memory_reads": 19158,
+          "memory_writes": 983,
+          "memory_reads_per_1000_accesses": 324.34903328480004,
+          "levels": [
+            {
+              "hits": 35396,
+              "misses": 23670,
+              "dirty_evictions": 1425
+            },
+            {
+              "hits": 4347,
+              "misses": 20748,
+              "dirty_evictions": 1256
+            },
+            {
+              "hits": 2732,
+              "misses": 19272,
+              "dirty_evictions": 983
+            }
+          ]
+        },
+        "L1_16_L2_128": {
+          "measured_accesses": 59066,
+          "warmup_accesses": 10000,
+          "memory_reads": 19097,
+          "memory_writes": 1066,
+          "memory_reads_per_1000_accesses": 323.316290251583,
+          "levels": [
+            {
+              "hits": 35396,
+              "misses": 23670,
+              "dirty_evictions": 1425
+            },
+            {
+              "hits": 5998,
+              "misses": 19097,
+              "dirty_evictions": 1066
+            }
+          ]
+        }
+      }
+    },
+    "470.lbm-1274B.champsimtrace.xz": {
+      "url": "https://dpc3.compas.cs.stonybrook.edu/champsim-traces/speccpu/470.lbm-1274B.champsimtrace.xz",
+      "prefix_sha256": "afcd5b1d94f583afaa7a2f75ad9819eefe42f6dc01455cf4425633256252f3b9",
+      "instructions": 200000,
+      "data_references": 57947,
+      "results": {
+        "L1_16_L2_256": {
+          "measured_accesses": 47947,
+          "warmup_accesses": 10000,
+          "memory_reads": 4747,
+          "memory_writes": 1661,
+          "memory_reads_per_1000_accesses": 99.00515152147163,
+          "levels": [
+            {
+              "hits": 40306,
+              "misses": 7641,
+              "dirty_evictions": 6480
+            },
+            {
+              "hits": 9374,
+              "misses": 4747,
+              "dirty_evictions": 1661
+            }
+          ]
+        },
+        "L1_16_L2_128_L3_128": {
+          "measured_accesses": 47947,
+          "warmup_accesses": 10000,
+          "memory_reads": 4747,
+          "memory_writes": 2524,
+          "memory_reads_per_1000_accesses": 99.00515152147163,
+          "levels": [
+            {
+              "hits": 40306,
+              "misses": 7641,
+              "dirty_evictions": 6480
+            },
+            {
+              "hits": 9192,
+              "misses": 4929,
+              "dirty_evictions": 3364
+            },
+            {
+              "hits": 551,
+              "misses": 7741,
+              "dirty_evictions": 2524
+            }
+          ]
+        },
+        "L1_16_L2_64_L3_128": {
+          "measured_accesses": 47947,
+          "warmup_accesses": 10000,
+          "memory_reads": 4928,
+          "memory_writes": 3305,
+          "memory_reads_per_1000_accesses": 102.7801530856988,
+          "levels": [
+            {
+              "hits": 40306,
+              "misses": 7641,
+              "dirty_evictions": 6480
+            },
+            {
+              "hits": 6480,
+              "misses": 7641,
+              "dirty_evictions": 6483
+            },
+            {
+              "hits": 8740,
+              "misses": 5383,
+              "dirty_evictions": 3305
+            }
+          ]
+        },
+        "L1_16_L2_128": {
+          "measured_accesses": 47947,
+          "warmup_accesses": 10000,
+          "memory_reads": 4928,
+          "memory_writes": 3364,
+          "memory_reads_per_1000_accesses": 102.7801530856988,
+          "levels": [
+            {
+              "hits": 40306,
+              "misses": 7641,
+              "dirty_evictions": 6480
+            },
+            {
+              "hits": 9192,
+              "misses": 4929,
+              "dirty_evictions": 3364
+            }
+          ]
+        }
+      }
+    }
+  }
+}
