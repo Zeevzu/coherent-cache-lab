@@ -10,6 +10,8 @@ The block has one clock, one producer and one consumer. It can accept one word a
 
 Put the self-checking testbench in `tests/rtl/sync_fifo/tb_sync_fifo.sv` and the run command in that directory's `README.md`. See the [RTL implementation guide](README.md) for branch setup and submission.
 
+Follow the [SystemVerilog RTL coding guidelines](coding-style.md) for naming, reset, parameter widths and review checks.
+
 ## 2. Interface
 
 ![FIFO with producer and consumer handshakes, word storage and queue control](figures/fifo-ports.svg)

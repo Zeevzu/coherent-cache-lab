@@ -2,6 +2,8 @@
 
 Start with the FIFO, then implement the arbiter. Each assignment stands on its own. The specifications define the interfaces, waveforms and corner cases. You choose the internal logic.
 
+Read the [SystemVerilog RTL coding guidelines](coding-style.md) before implementation. Use the review checklist there before opening a pull request.
+
 ## File locations
 
 All paths start at the repository root. Create the directories as needed.

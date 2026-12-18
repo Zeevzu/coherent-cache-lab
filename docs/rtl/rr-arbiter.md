@@ -10,6 +10,8 @@ Choose the internal priority and selection logic. The interface exposes a one-ho
 
 Put the self-checking testbench in `tests/rtl/rr_arbiter/tb_rr_arbiter.sv` and the run command in that directory's `README.md`. See the [RTL implementation guide](README.md) for branch setup and submission.
 
+Follow the [SystemVerilog RTL coding guidelines](coding-style.md) for naming, reset, parameter widths and review checks.
+
 ## 2. Interface
 
 ![Arbiter with a request vector, one-hot grant, consumer handshake and arbitration state](figures/arbiter-ports.svg)

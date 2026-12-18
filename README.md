@@ -6,6 +6,8 @@ Compact C++17 multicore MSI simulator, without third-party dependencies.
 
 Start with the [RTL implementation guide](docs/rtl/README.md) for the FIFO and round-robin arbiter specs, source and test locations, and pull request instructions.
 
+See the [RTL coding guidelines](docs/rtl/coding-style.md) for SystemVerilog conventions and the review checklist.
+
 ## Build and run
 
 ```sh
