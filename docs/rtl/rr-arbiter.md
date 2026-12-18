@@ -8,6 +8,8 @@ Implement `rtl/common/rr_arbiter.sv` in synthesizable SystemVerilog. Select one 
 
 Choose the internal priority and selection logic. The interface exposes a one-hot selection so the same signal can drive a payload mux and identify which source may advance.
 
+Put the self-checking testbench in `tests/rtl/rr_arbiter/tb_rr_arbiter.sv` and the run command in that directory's `README.md`. See the [RTL implementation guide](README.md) for branch setup and submission.
+
 ## 2. Interface
 
 ![Arbiter with a request vector, one-hot grant, consumer handshake and arbitration state](figures/arbiter-ports.svg)

@@ -8,6 +8,8 @@ Implement `rtl/common/sync_fifo.sv` in synthesizable SystemVerilog. The FIFO sto
 
 The block has one clock, one producer and one consumer. It can accept one word and deliver one word on the same rising edge. It has no combinational bypass from the input data to the output.
 
+Put the self-checking testbench in `tests/rtl/sync_fifo/tb_sync_fifo.sv` and the run command in that directory's `README.md`. See the [RTL implementation guide](README.md) for branch setup and submission.
+
 ## 2. Interface
 
 ![FIFO with producer and consumer handshakes, word storage and queue control](figures/fifo-ports.svg)
