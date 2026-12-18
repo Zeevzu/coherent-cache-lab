@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438"><title>rr_arbiter interface</title>
+<rect x="0" y="0" width="1200" height="438" rx="0" fill="white"/>
+<rect x="342" y="22" width="516" height="314" rx="16" fill="#142d47"/>
+<text x="600" y="63" font-family="DejaVu Sans Mono,monospace" font-size="29" font-weight="700" text-anchor="middle" fill="white">rr_arbiter</text>
+<text x="29" y="53" font-family="DejaVu Sans,monospace" font-size="18" font-weight="700" text-anchor="start" fill="#52677e">SOURCES</text>
+<text x="1170" y="53" font-family="DejaVu Sans,monospace" font-size="18" font-weight="700" text-anchor="end" fill="#52677e">CONSUMER</text>
+<rect x="367" y="86" width="466" height="103" rx="9" fill="#edf4fa"/>
+<text x="600" y="126" font-family="DejaVu Sans,monospace" font-size="23" font-weight="700" text-anchor="middle" fill="#142d47">Request selection</text>
+<text x="600" y="161" font-family="DejaVu Sans,monospace" font-size="19" font-weight="400" text-anchor="middle" fill="#52677e">Cyclic search and held grant</text>
+<rect x="367" y="210" width="466" height="103" rx="9" fill="#edf4fa"/>
+<text x="600" y="250" font-family="DejaVu Sans,monospace" font-size="23" font-weight="700" text-anchor="middle" fill="#142d47">Arbitration state</text>
+<text x="600" y="285" font-family="DejaVu Sans,monospace" font-size="19" font-weight="400" text-anchor="middle" fill="#52677e">Next priority and stalled winner</text>
+<path d="M587 189 L587 210" fill="none" stroke="white" stroke-width="3" />
+<path d="M587 210 l6 -12 l-12 0 Z" fill="white"/>
+<path d="M613 210 L613 189" fill="none" stroke="white" stroke-width="3" />
+<path d="M613 189 l-6 12 l12 0 Z" fill="white"/>
+<text x="40" y="142" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" text-anchor="start" fill="#2359aa">req_i [N]</text>
+<path d="M30 155 L342 155" fill="none" stroke="#2359aa" stroke-width="3" />
+<path d="M342 155 l-12 6 l0 -12 Z" fill="#2359aa"/>
+<text x="40" y="247" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" text-anchor="start" fill="#00786d">grant_o [N]</text>
+<path d="M342 260 L30 260" fill="none" stroke="#00786d" stroke-width="3" />
+<path d="M30 260 l12 -6 l0 12 Z" fill="#00786d"/>
+<text x="868" y="142" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" text-anchor="start" fill="#00786d">valid_o</text>
+<path d="M858 155 L1168 155" fill="none" stroke="#00786d" stroke-width="3" />
+<path d="M1168 155 l-12 6 l0 -12 Z" fill="#00786d"/>
+<text x="868" y="247" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" text-anchor="start" fill="#2359aa">ready_i</text>
+<path d="M1168 260 L858 260" fill="none" stroke="#2359aa" stroke-width="3" />
+<path d="M858 260 l12 -6 l0 12 Z" fill="#2359aa"/>
+<path d="M482 388 L482 336" fill="none" stroke="#2359aa" stroke-width="3" />
+<path d="M482 336 l-6 12 l12 0 Z" fill="#2359aa"/>
+<text x="482" y="416" font-family="DejaVu Sans Mono,monospace" font-size="21" font-weight="700" text-anchor="middle" fill="#2359aa">clk_i</text>
+<path d="M718 388 L718 336" fill="none" stroke="#2359aa" stroke-width="3" />
+<path d="M718 336 l-6 12 l12 0 Z" fill="#2359aa"/>
+<text x="718" y="416" font-family="DejaVu Sans Mono,monospace" font-size="21" font-weight="700" text-anchor="middle" fill="#2359aa">rst_ni</text>
+<text x="30" y="413" font-family="DejaVu Sans Mono,monospace" font-size="18" font-weight="400" text-anchor="start" fill="#52677e">N = NUM_REQ</text>
+</svg>

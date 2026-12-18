@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438"><title>sync_fifo interface</title>
+<rect x="0" y="0" width="1200" height="438" rx="0" fill="white"/>
+<rect x="342" y="22" width="516" height="314" rx="16" fill="#142d47"/>
+<text x="600" y="63" font-family="DejaVu Sans Mono,monospace" font-size="29" font-weight="700" text-anchor="middle" fill="white">sync_fifo</text>
+<text x="29" y="53" font-family="DejaVu Sans,monospace" font-size="18" font-weight="700" text-anchor="start" fill="#52677e">PRODUCER</text>
+<text x="1170" y="53" font-family="DejaVu Sans,monospace" font-size="18" font-weight="700" text-anchor="end" fill="#52677e">CONSUMER</text>
+<rect x="367" y="86" width="466" height="103" rx="9" fill="#edf4fa"/>
+<text x="600" y="126" font-family="DejaVu Sans,monospace" font-size="23" font-weight="700" text-anchor="middle" fill="#142d47">Word storage</text>
+<text x="600" y="161" font-family="DejaVu Sans,monospace" font-size="19" font-weight="400" text-anchor="middle" fill="#52677e">DEPTH words × DATA_WIDTH bits</text>
+<rect x="367" y="210" width="466" height="103" rx="9" fill="#edf4fa"/>
+<text x="600" y="250" font-family="DejaVu Sans,monospace" font-size="23" font-weight="700" text-anchor="middle" fill="#142d47">Queue control</text>
+<text x="600" y="285" font-family="DejaVu Sans,monospace" font-size="19" font-weight="400" text-anchor="middle" fill="#52677e">Order, occupancy and handshakes</text>
+<path d="M587 189 L587 210" fill="none" stroke="white" stroke-width="3" />
+<path d="M587 210 l6 -12 l-12 0 Z" fill="white"/>
+<path d="M613 210 L613 189" fill="none" stroke="white" stroke-width="3" />
+<path d="M613 189 l-6 12 l12 0 Z" fill="white"/>
+<text x="40" y="112" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" text-anchor="start" fill="#2359aa">in_data_i [W]</text>
+<path d="M30 125 L342 125" fill="none" stroke="#2359aa" stroke-width="3" />
+<path d="M342 125 l-12 6 l0 -12 Z" fill="#2359aa"/>
+<text x="40" y="197" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" text-anchor="start" fill="#2359aa">in_valid_i</text>
+<path d="M30 210 L342 210" fill="none" stroke="#2359aa" stroke-width="3" />
+<path d="M342 210 l-12 6 l0 -12 Z" fill="#2359aa"/>
+<text x="40" y="282" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" text-anchor="start" fill="#00786d">in_ready_o</text>
+<path d="M342 295 L30 295" fill="none" stroke="#00786d" stroke-width="3" />
+<path d="M30 295 l12 -6 l0 12 Z" fill="#00786d"/>
+<text x="868" y="112" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" text-anchor="start" fill="#00786d">out_data_o [W]</text>
+<path d="M858 125 L1168 125" fill="none" stroke="#00786d" stroke-width="3" />
+<path d="M1168 125 l-12 6 l0 -12 Z" fill="#00786d"/>
+<text x="868" y="197" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" text-anchor="start" fill="#00786d">out_valid_o</text>
+<path d="M858 210 L1168 210" fill="none" stroke="#00786d" stroke-width="3" />
+<path d="M1168 210 l-12 6 l0 -12 Z" fill="#00786d"/>
+<text x="868" y="282" font-family="DejaVu Sans Mono,monospace" font-size="22" font-weight="700" text-anchor="start" fill="#2359aa">out_ready_i</text>
+<path d="M1168 295 L858 295" fill="none" stroke="#2359aa" stroke-width="3" />
+<path d="M858 295 l12 -6 l0 12 Z" fill="#2359aa"/>
+<path d="M482 388 L482 336" fill="none" stroke="#2359aa" stroke-width="3" />
+<path d="M482 336 l-6 12 l12 0 Z" fill="#2359aa"/>
+<text x="482" y="416" font-family="DejaVu Sans Mono,monospace" font-size="21" font-weight="700" text-anchor="middle" fill="#2359aa">clk_i</text>
+<path d="M718 388 L718 336" fill="none" stroke="#2359aa" stroke-width="3" />
+<path d="M718 336 l-6 12 l12 0 Z" fill="#2359aa"/>
+<text x="718" y="416" font-family="DejaVu Sans Mono,monospace" font-size="21" font-weight="700" text-anchor="middle" fill="#2359aa">rst_ni</text>
+<text x="30" y="413" font-family="DejaVu Sans Mono,monospace" font-size="18" font-weight="400" text-anchor="start" fill="#52677e">W = DATA_WIDTH</text>
+</svg>

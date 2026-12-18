@@ -1,6 +1,6 @@
 # Parameterized synchronous FIFO
 
-Coherent Cache Lab · RTL block specification · v0.2 · Implementation and verification contract
+Coherent Cache Lab · RTL block specification · v0.3 · Implementation and verification contract
 
 ## 1. Assignment
 
@@ -9,6 +9,10 @@ Implement `rtl/common/sync_fifo.sv` in synthesizable SystemVerilog. The FIFO sto
 The block has one clock, one producer and one consumer. It can accept one word and deliver one word on the same rising edge. It has no combinational bypass from the input data to the output.
 
 ## 2. Interface
+
+![FIFO with producer and consumer handshakes, word storage and queue control](figures/fifo-ports.svg)
+
+Arrows show port direction. Blue signals enter the module and green signals leave it. W is the number of bits per word. The producer sees input ready and the consumer sees output valid. The internal boxes group related functions. Implementers may combine or partition them freely.
 
 Use module name `sync_fifo`. Declare both parameters as signed integers fixed at elaboration. Reject values below one at elaboration or with a fatal diagnostic at time zero, before any traffic.
 
@@ -64,7 +68,11 @@ The producer must offer data independently of ready and hold valid and data unti
 
 During active cycles, handshake inputs must be known and offered data must be known whenever valid. With valid low, changes on input data have no effect. Holding ready high on an empty FIFO and presenting valid to a full FIFO are legal. Dropping valid or changing a blocked word before acceptance violates the producer contract. The testbench must flag the first violation and stop checking that sequence until reset. The block has no recovery or error signaling requirement for invalid inputs.
 
-## 4. Cycle example
+## 4. Timing examples
+
+Read each dashed line at the numbered rising edge. Signal levels represent the values sampled at that edge. Transitions between samples are illustrative. The tables give the resulting state after each edge. Push and pop are derived handshake events. Amber highlights a stall, green highlights its release or a simultaneous transfer, and purple marks reset.
+
+![Two-entry FIFO accepts A and B, stalls C at edge 3, then pops A while accepting C at edge 4](figures/fifo-flow.svg)
 
 With `DEPTH = 2`, each row shows signals immediately before one rising edge and the resulting queue, oldest word first. A dash indicates invalid data. The input and output columns show the word whenever valid is high, including during stalls.
 
@@ -81,6 +89,8 @@ With `DEPTH = 2`, each row shows signals immediately before one rising edge and 
 At edge 3 the producer must keep C pending. At edge 4 the consumer receives A while the FIFO accepts C without a bubble.
 
 ### 4.1 Reset and replacement at depth one
+
+![Depth-one FIFO replaces A with B at edge 4, clears on reset and accepts D at edge 6](figures/fifo-reset.svg)
 
 Each column represents the values sampled immediately before a rising edge. A dash denotes an ignored payload. From edge 3 to 4, B remains offered. At edge 5 reset overrides a possible simultaneous pop and push. At edge 6 the producer can immediately present a new word.
 

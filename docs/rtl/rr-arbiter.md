@@ -1,6 +1,6 @@
 # Round-robin arbiter
 
-Coherent Cache Lab · RTL block specification · v0.2 · Implementation and verification contract
+Coherent Cache Lab · RTL block specification · v0.3 · Implementation and verification contract
 
 ## 1. Assignment
 
@@ -9,6 +9,10 @@ Implement `rtl/common/rr_arbiter.sv` in synthesizable SystemVerilog. Select one 
 Choose the internal priority and selection logic. The interface exposes a one-hot selection so the same signal can drive a payload mux and identify which source may advance.
 
 ## 2. Interface
+
+![Arbiter with a request vector, one-hot grant, consumer handshake and arbitration state](figures/arbiter-ports.svg)
+
+Arrows show port direction. Blue signals enter the module and green signals leave it. N is the number of sources. The grant selects a source even while the consumer stalls. The external payload mux uses this same selection. The internal boxes group related functions. Implementers may combine or partition them freely.
 
 Use module name `rr_arbiter`. Signed integer parameter `NUM_REQ` defaults to 4. Support every positive value, including 1 and non-powers of two. Reject values below one at elaboration or with a fatal diagnostic at time zero, before any traffic. Vectors are unsigned and packed as `[NUM_REQ-1:0]`. Bit 0 corresponds to source 0.
 
@@ -50,7 +54,11 @@ Only the accepted source may remove its offered item. For a bank of per-source F
 
 A withdrawal before acceptance, a change to a pending payload or an unknown active control input violates the interface. The testbench must flag the violation at the first offending edge and suspend functional checking until reset. A selected source cannot cancel by dropping its request. The arbiter has no payload ports, so payload stability is checked at integration. Recovery from invalid inputs is outside the block contract.
 
-## 4. Cycle example
+## 4. Timing examples
+
+Read each dashed line at the numbered rising edge. Signal levels represent the values sampled at that edge. Transitions between samples are illustrative. The tables give the resulting state after each edge. The accepted ID is the index of the granted source when valid and ready are both high. Amber highlights a stall, green highlights its release or a simultaneous transfer, and purple marks reset.
+
+![Source 2 retains the grant through a stall, followed by consecutive transfers and a gap in requests](figures/arbiter-flow.svg)
 
 For three sources, the leftmost vector bit is source 2. Each row shows signals immediately before a rising edge. Priority is the starting index for a fresh search. A held grant takes precedence.
 
@@ -60,15 +68,17 @@ For three sources, the leftmost vector bit is source 2. Each row shows signals i
 | 2 | 0 | 100 | 0 | 100 | 1 | — | 0 |
 | 3 | 0 | 101 | 0 | 100 | 1 | — | 0 |
 | 4 | 0 | 111 | 1 | 100 | 1 | 2 | 0 |
-| 5 | 0 | 111 | 1 | 001 | 1 | 0 | 1 |
-| 6 | 1 | 111 | 1 | 010 | 1 | 1 | 2 |
+| 5 | 0 | 011 | 1 | 001 | 1 | 0 | 1 |
+| 6 | 1 | 011 | 1 | 010 | 1 | 1 | 2 |
 | 7 | 2 | 001 | 1 | 001 | 1 | 0 | 1 |
 | 8 | 1 | 000 | 1 | 000 | 0 | — | 1 |
 | 9 | 1 | 111 | 1 | 010 | 1 | 1 | 2 |
 
-At edge 3, source 0 arrives during a stall. Source 2 retains its grant through edge 4. Edge 7 skips idle source 2 and wraps to 0. The idle cycle at edge 8 preserves source 1's priority.
+At edge 3, source 0 arrives during a stall. Source 2 retains its grant through acceptance at edge 4, then drops its request. Sources 0 and 1 remain pending at edge 5. Edge 7 skips idle source 2 and wraps to 0. The idle cycle at edge 8 preserves source 1's priority.
 
 ### 4.1 Reset, a late arrival and a held grant
+
+![A held grant survives a late arrival, reset cancels the next stall and source 0 wins on release](figures/arbiter-reset.svg)
 
 Each column shows values sampled immediately before one rising edge for NUM_REQ = 3. Source 1 first requests at edge 3, when the consumer accepts the held source 2. At edge 5 reset interrupts a stall. Edge 7 resets priority immediately after a successful transfer.
 
